@@ -1,0 +1,31 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  router:
+    build: ./router
+    ports:
+      - "8080:8000"
+    depends_on:
+      - redis
+    networks:
+      - aether-net
+
+  worker-1:
+    build: ./worker
+    networks:
+      - aether-net
+  worker-2:
+    build: ./worker
+    networks:
+      - aether-net
+  worker-3:
+    build: ./worker
+    networks:
+      - aether-net
+
+networks:
+  aether-net:
+    driver: bridge

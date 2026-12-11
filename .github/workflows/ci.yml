@@ -1,0 +1,14 @@
+name: AetherServe CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Start Cluster
+        run: docker-compose up -d --build
+      - name: Run Integration Suite
+        run: |
+          pip install -r tests/requirements.txt
+          sleep 10
+          pytest tests/test_inference_cluster.py
